@@ -20,7 +20,7 @@ from pathlib import Path
 # ===== NASTAVENÍ =====
 TELEGRAM_TOKEN = os.environ["TELEGRAM_TOKEN"]
 TELEGRAM_CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
-FILM = "duna"            # část názvu filmu (na velikosti a diakritice nezáleží)
+FILM = "vlk"            # část názvu filmu (na velikosti a diakritice nezáleží)
 SAL = ""                 # např. "imax"; prázdné = všechny sály
 DATUMY = ["2027-01-02", "2027-01-03"]   # prázdné [] = všechny dny
 INTERVAL_MINUT = 3
