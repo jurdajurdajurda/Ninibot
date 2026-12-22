@@ -1,0 +1,25 @@
+name: Hlidac kina
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: hlidac
+jobs:
+  kontrola:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kontrola vstupenek
+        run: python3 hlidac_kina.py --jednou
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      - name: Ulozeni stavu
+        run: |
+          git config user.name "hlidac"
+          git config user.email "hlidac@users.noreply.github.com"
+          git add hlidac_stav.json
+          git diff --cached --quiet || (git commit -m "stav" && git push)
